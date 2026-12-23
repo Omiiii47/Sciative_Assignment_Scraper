@@ -103,8 +103,6 @@ MongoDB Atlas
 {
     ## 6. Sample Scraped Output
 
-The following is a sample product document stored in the MongoDB `led_tv` collection.
-
 ```json
 {
     "_id": "6b2bf0b359a5dbd41c5d236f",
@@ -121,8 +119,6 @@ The following is a sample product document stored in the MongoDB `led_tv` collec
     "specifications": "Television Category"
 }
 ```
-
-The product description has been shortened for readability. The complete description is stored in MongoDB.
 
 Each product is identified using a unique `product_id`. Existing product records are updated through MongoDB upsert operations to prevent duplicate entries.
 }
