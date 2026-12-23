@@ -93,6 +93,7 @@ Logging is used to track successful operations and HTTP errors during execution.
     }
 
 The above example represents a sample product stored in MongoDB. The description has been shortened for readability.
+The mongodb export is placed at export/croma_db.led_tv.json 
 
 7. Limitations
 
