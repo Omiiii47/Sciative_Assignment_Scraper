@@ -101,13 +101,30 @@ MongoDB Atlas
 
 ```json
 {
+    ## 6. Sample Scraped Output
+
+The following is a sample product document stored in the MongoDB `led_tv` collection.
+
+```json
+{
+    "_id": "6b2bf0b359a5dbd41c5d236f",
     "product_id": "323781",
     "name": "Croma 80 cm (32 inch) 1 Star HD Ready LED TV with Bezel Less Display (2026 model)",
     "brand": "Croma",
     "price": 9490,
     "rating": 4.724137931,
+    "Total_Ratings": 13,
     "page_rank": 1,
-    "global_rank": 1
+    "global_rank": 1,
+    "description": "Compact Entertainment for Everyday Viewing Enjoy daily entertainment with the Croma 32 inch HD Ready LED TV, designed for comfortable viewing in bedrooms, study rooms, guest rooms, and compact living spaces.",
+    "product_url": "https://www.croma.com/croma-80-cm-32-inch-1-star-hd-ready-led-tv-with-bezel-less-display-2026-model-/p/323781",
+    "specifications": "Television Category"
+}
+```
+
+The product description has been shortened for readability. The complete description is stored in MongoDB.
+
+Each product is identified using a unique `product_id`. Existing product records are updated through MongoDB upsert operations to prevent duplicate entries.
 }
 ```
 
