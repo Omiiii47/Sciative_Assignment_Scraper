@@ -2,9 +2,17 @@ from database import insert_product
 from scrapy import Selector
 import logging
 import requests
+from datetime import datetime
+from pathlib import Path
+
+
+timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+log_dir = Path("logs")
+log_dir.mkdir(exist_ok=True)
+log_file_path = log_dir / f'croma_scraper_{timestamp}.log'
 
 logging.basicConfig(
-    filename='croma_scraper.log',
+    filename= log_file_path,
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
@@ -45,7 +53,7 @@ def clean_html(html):
 
 for page in range(total_pages):
     params["currentPage"] = page
-    url = requests.get(catelog_url, params=params, timeout=30)
+    url = requests.get(catelog_url, params=params, timeout=50)
     data = url.json()
 
 
@@ -80,7 +88,8 @@ for page in range(total_pages):
         all_products.append(product_data)
         
 
-print(len(all_products))
+
+logging.info(f"Total products found: {len(all_products)}")
 
 for i in range(len(all_products)):
     params = {
@@ -94,6 +103,10 @@ for i in range(len(all_products)):
     except requests.exceptions.HTTPError as http_err:
         logging.error(f"error occurred {http_err}")   
         continue 
+    
+    except requests.exceptions.Timeout as timeout_err:
+        logging.error(f"Timeout occurred: {timeout_err}")
+        continue
 
     all_products[i]["description"] = clean_html(data.get("description"))
     all_products[i]["Total_Ratings"] = data.get("finalReviewRatingCount")

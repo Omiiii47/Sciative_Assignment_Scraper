@@ -1,124 +1,105 @@
-# Croma Website – LED TV Data Scraping Assignment
+Croma Website - LED TV Data Scraping Assignment
 
-## 1. Project Overview
+1. Project Overview
 
-This project is developed to extract television product information from the Croma website and store the collected data in MongoDB Atlas.
+The objective of this project is to extract television product data from the Croma website and store it in MongoDB Atlas.
 
-The scraper implements API-based data extraction, pagination, product detail extraction, HTML cleaning, duplicate handling, logging and basic exception handling.
+The scraper uses APIs to retrieve product information, handles pagination, calculates product rankings, cleans product descriptions and stores the data in MongoDB. Duplicate records are handled using a unique product ID and upsert operations.
 
-## 2. Technologies Used
+2. Technologies Used
 
-- **Python** – Core programming language
-- **Requests** – API requests and data extraction
-- **Scrapy Selectors** – HTML parsing and description cleaning
-- **PyMongo** – MongoDB integration
-- **MongoDB Atlas** – Cloud database storage
-- **Python-dotenv** – Environment variable management
-- **Logging** – Execution monitoring and error tracking
+- Python
+- Requests
+- Scrapy Selectors
+- PyMongo
+- MongoDB Atlas
+- Python-dotenv
+- Logging
 
+3. Setup Instructions
 
-## 3. Setup Instructions
+Step 1: Create a virtual environment
 
-### Step 1: Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
+    python -m venv venv
 
 Activate the virtual environment on Windows:
 
-```powershell
-.\venv\Scripts\Activate.ps1
-```
+    .\venv\Scripts\Activate.ps1
 
-### Step 2: Install Dependencies
+Step 2: Install the required dependencies
 
-```bash
-pip install -r requirements.txt
-```
+    pip install -r requirements.txt
 
-The required dependencies are:
+Dependencies:
 
-```text
-requests
-scrapy
-pymongo
-python-dotenv
-```
+- requests
+- scrapy
+- pymongo
+- python-dotenv
 
-### Step 4: Configure MongoDB Atlas
+Step 3: Configure MongoDB Atlas
 
-1. Create a MongoDB Atlas cluster.
-2. Configure a database user.
-3. Allow your IP address under Network Access.
-4. Copy the MongoDB connection string.
-5. Create a `.env` file in the project directory.
+- Create a MongoDB Atlas cluster.
+- Create a database user.
+- Allow your IP address under Network Access.
+- Copy the MongoDB connection string.
+- Create a .env file in the project directory.
 
+Add the following variable to the .env file:
 
+MONGO_URI=your_mongodb_connection_string
 
-## 4. Execution Steps
+Replace the placeholder with your actual connection string. Do not share the .env file publicly.
 
-To verify the MongoDB connection, run:
+4. Execution Steps
 
-```bash
-python database.py
-```
+To check the MongoDB connection, run:
+
+    python database.py
 
 To execute the scraper, run:
 
-```bash
-python scraper.py
-```
+    python scraper.py
 
-The scraper retrieves catalog information, fetches individual product details, cleans the extracted descriptions and stores product records in MongoDB.
+The scraped product data is stored in the led_tv collection inside the croma_db database.
 
-## 5. Scraping Workflow
+5. Scraping Workflow
 
-```text
-Croma Catalog API
-        |
-        v
-Pagination and Product Extraction
-        |
-        v
-Product Ranking Calculation
-        |
-        v
-Product Detail API
-        |
-        v
-Data Cleaning
-        |
-        v
-MongoDB Upsert
-        |
-        v
-MongoDB Atlas
-```
+- Fetch product data from the Croma catalog API.
+- Retrieve the total number of pages.
+- Iterate through each catalog page.
+- Extract product information and calculate page-wise and global rankings.
+- Fetch additional product details using the product ID.
+- Remove HTML tags and unnecessary spaces from descriptions.
+- Store the processed data in MongoDB.
+- Update existing records if the same product ID is found.
 
+Logging is used to track successful operations and HTTP errors during execution.
 
-## 6. Sample Scraped Output
+6. Sample Scraped Output
 
-```json
-{
-    "product_id": "323781",
-    "name": "Croma 80 cm (32 inch) 1 Star HD Ready LED TV with Bezel Less Display (2026 model)",
-    "brand": "Croma",
-    "price": 9490,
-    "rating": 4.724137931,
-    "page_rank": 1,
-    "global_rank": 1
-}
-```
+    {
+        "product_id": "323781",
+        "name": "Croma 80 cm (32 inch) 1 Star HD Ready LED TV with Bezel Less Display (2026 model)",
+        "brand": "Croma",
+        "price": 9490,
+        "rating": 4.724137931,
+        "Total_Ratings": 13,
+        "page_rank": 1,
+        "global_rank": 1,
+        "description": "Compact Entertainment for Everyday Viewing Enjoy daily entertainment with the Croma 32 inch HD Ready LED TV.",
+        "product_url": "https://www.croma.com/croma-80-cm-32-inch-1-star-hd-ready-led-tv-with-bezel-less-display-2026-model-/p/323781",
+        "specifications": "Television Category"
+    }
 
-The above example contains selected fields from a scraped product record.
+The above example represents a sample product stored in MongoDB. The description has been shortened for readability.
 
-The complete scraped output can be provided as a JSON collection export in `croma_products.json`.
+7. Limitations
 
+Some product fields may be unavailable in the API response. Product prices, ratings and rankings may change over time. The current catalog endpoint covers Televisions & Accessories, and LED-specific filtering has not been verified.
 
+Author
 
-## Author
+Om Naik
 
-**Om Naik**
-
-Sciative Solutions – Data Scraping Assignment
+Sciative Solutions - Data Scraping Assignment
