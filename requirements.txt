@@ -1,0 +1,4 @@
+requests
+scrapy
+pymongo
+python-dotenv
