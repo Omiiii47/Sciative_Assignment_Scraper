@@ -77,7 +77,8 @@ The scraped product data is stored in the led_tv collection inside the croma_db 
 Logging is used to track successful operations and HTTP errors during execution.
 
 6. Sample Scraped Output
-
+   
+```json
     {
         "product_id": "323781",
         "name": "Croma 80 cm (32 inch) 1 Star HD Ready LED TV with Bezel Less Display (2026 model)",
@@ -91,6 +92,7 @@ Logging is used to track successful operations and HTTP errors during execution.
         "product_url": "https://www.croma.com/croma-80-cm-32-inch-1-star-hd-ready-led-tv-with-bezel-less-display-2026-model-/p/323781",
         "specifications": "Television Category"
     }
+```
 
 The above example represents a sample product stored in MongoDB. The description has been shortened for readability.
 The mongodb export is placed at export/croma_db.led_tv.json 
