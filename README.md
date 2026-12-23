@@ -101,10 +101,6 @@ MongoDB Atlas
 
 ```json
 {
-    ## 6. Sample Scraped Output
-
-```json
-{
     "_id": "6b2bf0b359a5dbd41c5d236f",
     "product_id": "323781",
     "name": "Croma 80 cm (32 inch) 1 Star HD Ready LED TV with Bezel Less Display (2026 model)",
